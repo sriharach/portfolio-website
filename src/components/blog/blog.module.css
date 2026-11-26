@@ -1,14 +1,191 @@
 @reference "../../styles/globals.css";
 
 .blog-page {
-  background: var(--main-color-primavera2);
-  @apply flex min-h-[calc(100svh-72px)] items-center border-t border-main-color-primavera2/10 px-5 pb-10 pt-24 sm:px-8 lg:px-14;
+  @apply min-h-[calc(100svh-72px)] border-t border-main-color-primavera2/15 px-5 pb-20 pt-28 sm:px-8 lg:px-14 bg-main-color-primavera1;
+}
+
+.blog-container {
+  @apply mx-auto w-full max-w-6xl;
 }
 
 .blog-heading {
-  @apply mx-auto w-full max-w-7xl border-b border-main-color-primavera2/20 pb-8;
+  @apply max-w-3xl border-b border-main-color-primavera2/15 pb-10;
+}
+
+.blog-eyebrow,
+.article-category {
+  @apply mb-4 text-xs font-bold uppercase text-main-content-color-primavera3;
+  letter-spacing: 0.12em;
 }
 
 .blog-title {
-  @apply text-6xl font-bold leading-[1.05] text-main-content-color-primavera1 sm:text-7xl lg:text-8xl;
+  @apply text-5xl font-bold leading-tight text-main-content-color-primavera1 sm:text-6xl lg:text-7xl;
+}
+
+.blog-description {
+  @apply mt-5 max-w-2xl text-base leading-7 text-main-content-color-primavera1/65 sm:text-lg;
+}
+
+.post-list {
+  @apply mt-12 grid gap-5;
+}
+
+.post-card {
+  @apply border-t border-main-color-primavera2/15 py-8 sm:grid sm:grid-cols-[170px_minmax(0,1fr)_auto] sm:items-start sm:gap-8;
+}
+
+.post-meta {
+  @apply flex gap-2 text-xs font-semibold uppercase text-main-content-color-primavera1/50;
+  letter-spacing: 0.08em;
+}
+
+.post-title {
+  @apply mt-4 text-2xl font-bold leading-tight text-main-content-color-primavera1 sm:mt-0 sm:text-3xl;
+}
+
+.post-summary {
+  @apply mt-3 max-w-2xl text-base leading-7 text-main-content-color-primavera1/65 sm:col-start-2;
+}
+
+.post-link,
+.back-link {
+  @apply mt-5 inline-flex items-center gap-2 text-sm font-bold text-main-content-color-primavera3 transition-colors sm:mt-0;
+}
+
+.post-link {
+  @apply sm:col-start-3 sm:row-span-2 sm:self-end;
+}
+
+.article-page {
+  @apply min-h-[calc(100svh-72px)] pt-24 text-main-content-color-primavera1 bg-main-color-primavera1;
+}
+
+.article-shell {
+  @apply mx-auto w-full max-w-6xl px-5 pb-20 sm:px-8 lg:px-14;
+}
+
+.article-header {
+  @apply max-w-4xl pb-10;
+  border-bottom: 1px solid rgb(17 17 17 / 15%);
+}
+
+.back-link {
+  @apply mb-10 text-main-content-color-primavera3;
+}
+
+.article-category {
+  @apply mb-5;
+}
+
+.article-title {
+  @apply max-w-4xl text-4xl font-bold leading-[1.08] sm:text-5xl lg:text-6xl;
+}
+
+.article-deck {
+  @apply mt-6 max-w-3xl text-lg leading-8 text-main-content-color-primavera2 sm:text-xl;
+}
+
+.article-meta {
+  @apply mt-6 text-sm font-semibold text-main-content-color-primavera2/70;
+}
+
+.article-layout {
+  @apply mt-12 grid gap-10 lg:grid-cols-[220px_minmax(0,680px)] lg:justify-between;
+}
+
+.article-toc {
+  @apply h-fit pl-5 lg:sticky lg:top-28;
+  border-left: 1px solid rgb(17 17 17 / 15%);
+}
+
+.article-toc > p {
+  @apply mb-4 text-xs font-bold uppercase text-main-content-color-primavera3;
+  letter-spacing: 0.12em;
+}
+
+.article-toc nav {
+  @apply flex flex-col gap-3;
+}
+
+.article-toc a {
+  @apply text-sm leading-5 text-main-content-color-primavera2/75 transition-colors hover:text-main-content-color-primavera3;
+}
+
+.article-body {
+  @apply min-w-0;
+}
+
+.article-body section {
+  @apply scroll-mt-28 pt-8;
+  border-top: 1px solid rgb(17 17 17 / 10%);
+}
+
+.article-body section + section {
+  @apply mt-12;
+}
+
+.article-body h2 {
+  @apply text-2xl font-bold leading-tight sm:text-3xl;
+}
+
+.article-body p {
+  @apply mt-5 text-base leading-8 text-main-content-color-primavera2 sm:text-[17px];
+}
+
+.workflow {
+  @apply mt-7 grid gap-2;
+}
+
+.workflow li {
+  @apply grid grid-cols-[44px_1fr] items-center border px-4 py-4;
+  border-color: rgb(17 17 17 / 15%);
+  background: rgb(232 235 238 / 45%);
+}
+
+.workflow li span {
+  @apply text-xs font-bold text-main-content-color-primavera3;
+}
+
+.workflow li strong {
+  @apply text-sm font-bold sm:text-base;
+}
+
+.callout {
+  @apply mt-7 border-l-4 border-main-color-primavera4 px-5 py-5;
+  background: rgb(236 212 176 / 35%);
+}
+
+.callout p {
+  @apply mt-2;
+}
+
+.takeaways ul {
+  @apply mt-5 grid gap-3;
+}
+
+.takeaways li {
+  @apply border-l-2 border-main-color-primavera4 pl-4 leading-7 text-main-content-color-primavera2;
+}
+
+@media (max-width: 1023px) {
+  .article-toc {
+    @apply static py-5;
+    border-left: 0;
+    border-top: 1px solid rgb(17 17 17 / 15%);
+    border-bottom: 1px solid rgb(17 17 17 / 15%);
+  }
+
+  .article-toc nav {
+    @apply grid grid-cols-2 gap-x-4;
+  }
+}
+
+@media (max-width: 639px) {
+  .article-toc nav {
+    @apply grid-cols-1;
+  }
+
+  .post-card {
+    @apply grid;
+  }
 }
