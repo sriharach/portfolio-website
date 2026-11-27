@@ -1,0 +1,8 @@
+.git
+.gitignore
+docker-export
+coverage
+*.log
+*.tsbuildinfo
+.env
+.env.exemple
