@@ -65,18 +65,51 @@ const ArticlePage = () => {
                 the tools must convert that code into a structured representation that
                 can be understood in terms of language syntax.
               </p>
-              <ol className={styled['workflow']}>
-                <li><span>01</span><strong>Source files</strong></li>
-                <li><span>02</span><strong>Parse syntax into an AST</strong></li>
-                <li><span>03</span><strong>Semantic analysis</strong></li>
-                <li><span>04</span><strong>Apply Oxlint rules</strong></li>
-                <li><span>05</span><strong>Generate diagnostics and fixes</strong></li>
-              </ol>
-              <p>
-                Formatting, transformation, and minification are separate stages. Oxfmt
-                produces formatted source; the transformer generates target-specific
-                JavaScript, and the minifier prepares the final production output.
-              </p>
+              <figure className={styled['workflow-diagram']}>
+                <div className={styled['workflow-track']}>
+                  <h3 className={styled['workflow-track-title']}>
+                    <span>01</span> Oxlint
+                  </h3>
+                  <ol className={`${styled['workflow-steps']} ${styled['workflow-analysis']}`}>
+                    <li><span>01</span><strong>Source files</strong></li>
+                    <li><span>02</span><strong>Parse syntax into an AST</strong></li>
+                    <li>
+                      <span>03</span>
+                      <strong>Semantic analysis</strong>
+                      <small>When needed</small>
+                    </li>
+                    <li><span>04</span><strong>Apply Oxlint rules</strong></li>
+                    <li><span>05</span><strong>Diagnostics and suggested fixes</strong></li>
+                  </ol>
+                </div>
+
+                <div className={styled['workflow-track']}>
+                  <h3 className={styled['workflow-track-title']}>
+                    <span>02</span> Formatting
+                  </h3>
+                  <ol className={`${styled['workflow-steps']} ${styled['workflow-formatting']}`}>
+                    <li><span>01</span><strong>Oxfmt</strong></li>
+                    <li><span>02</span><strong>Produce formatted source</strong></li>
+                  </ol>
+                </div>
+
+                <div className={styled['workflow-track']}>
+                  <h3 className={styled['workflow-track-title']}>
+                    <span>03</span> Production
+                  </h3>
+                  <ol className={`${styled['workflow-steps']} ${styled['workflow-production']}`}>
+                    <li><span>01</span><strong>Transformer</strong></li>
+                    <li><span>02</span><strong>Target-specific JavaScript</strong></li>
+                    <li><span>03</span><strong>Minify</strong></li>
+                    <li><span>04</span><strong>Final production code</strong></li>
+                  </ol>
+                </div>
+
+                <figcaption className={styled['workflow-caption']}>
+                  These are separate tool pipelines. Oxlint does not automatically run
+                  Oxfmt, the Transformer, or the Minifier.
+                </figcaption>
+              </figure>
             </section>
 
             <section id='discover'>

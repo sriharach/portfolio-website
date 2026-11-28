@@ -132,22 +132,66 @@
   @apply mt-5 text-base leading-8 text-main-content-color-primavera2 sm:text-[17px];
 }
 
-.workflow {
-  @apply mt-7 grid gap-2;
+.workflow-diagram {
+  @apply mt-7 grid gap-6 py-6;
+  border-top: 1px solid rgb(17 17 17 / 15%);
+  border-bottom: 1px solid rgb(17 17 17 / 15%);
 }
 
-.workflow li {
-  @apply grid grid-cols-[44px_1fr] items-center border px-4 py-4;
+.workflow-track-title {
+  @apply mb-3 flex items-center gap-3 text-sm font-bold uppercase text-main-content-color-primavera2;
+  letter-spacing: 0.08em;
+}
+
+.workflow-track-title span {
+  @apply flex size-7 items-center justify-center bg-main-color-primavera4 text-xs text-main-content-color-primavera4;
+  letter-spacing: 0;
+}
+
+.workflow-steps {
+  @apply grid gap-2;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.workflow-analysis {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.workflow-formatting {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.workflow-production {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.workflow-steps li {
+  @apply relative flex min-h-24 flex-col justify-center border px-3 py-3;
   border-color: rgb(17 17 17 / 15%);
   background: rgb(232 235 238 / 45%);
 }
 
-.workflow li span {
-  @apply text-xs font-bold text-main-content-color-primavera3;
+.workflow-steps li:not(:last-child)::after {
+  content: '→';
+  @apply absolute -right-2.5 top-1/2 z-10 -translate-y-1/2 text-base font-bold text-main-content-color-primavera3;
 }
 
-.workflow li strong {
-  @apply text-sm font-bold sm:text-base;
+.workflow-steps li span {
+  @apply mb-2 text-[10px] font-bold text-main-content-color-primavera3;
+}
+
+.workflow-steps li strong {
+  @apply text-xs font-bold leading-5 text-main-content-color-primavera1 sm:text-sm;
+}
+
+.workflow-steps li small {
+  @apply mt-1 text-[11px] leading-4 text-main-content-color-primavera2;
+}
+
+.workflow-caption {
+  @apply border-l-2 border-main-color-primavera4 pl-3 text-sm leading-6 text-main-content-color-primavera2;
 }
 
 .callout {
@@ -187,5 +231,35 @@
 
   .post-card {
     @apply grid;
+  }
+}
+
+@media (max-width: 700px) {
+  .workflow-analysis,
+  .workflow-formatting,
+  .workflow-production {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .workflow-steps li {
+    min-height: 0;
+    padding-left: 3.25rem;
+  }
+
+  .workflow-steps li span {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    margin: 0;
+    transform: translateY(-50%);
+  }
+
+  .workflow-steps li:not(:last-child)::after {
+    content: '↓';
+    right: auto;
+    left: 50%;
+    top: auto;
+    bottom: -0.75rem;
+    transform: translateX(-50%);
   }
 }
