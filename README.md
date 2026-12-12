@@ -36,6 +36,7 @@ Project and social links are also supplied at build time:
 - `WISDOM_MANAGEMENT_DOMAIN`
 - `IMAGE_CONVERTER_DOMAIN`
 - `OPEN_API_DOMAIN`
+- `SLIP_CHECK_DOMAIN`
 - `URL_LINKEDIN`
 - `URL_GITHUB`
 
