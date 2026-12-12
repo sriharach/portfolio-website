@@ -87,6 +87,10 @@
             "converter": {
                 "title": "Image converter",
                 "feature": "เครื่องมือแปลงรูปภาพบนเว็บ"
+            },
+            "slipCheck": {
+                "title": "Slip QR Code Checker",
+                "feature": "ตรวจสอบสลิปโอนเงินผ่าน QR Code"
             }
         }
     },

@@ -1,5 +1,5 @@
 type PortfolioProject = {
-  key: 'wisdom' | 'management' | 'api' | 'converter'
+  key: 'wisdom' | 'management' | 'api' | 'converter' | 'slipCheck'
   image: string
   destination: string
   layout: 'image-right' | 'image-left'
@@ -29,5 +29,11 @@ export const portfolioProjects = [
     image: '/portfolio/projects/image-converter.webp',
     destination: process.env.IMAGE_CONVERTER_DOMAIN as string,
     layout: 'image-left',
+  },
+  {
+    key: 'slipCheck',
+    image: '/portfolio/projects/slip-check-preview.svg',
+    destination: process.env.SLIP_CHECK_DOMAIN as string,
+    layout: 'image-right',
   },
 ] satisfies readonly PortfolioProject[]

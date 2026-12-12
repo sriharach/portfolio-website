@@ -18,6 +18,7 @@ const nextConfig: NextConfig = {
     WISDOM_MANAGEMENT_DOMAIN: process.env.WISDOM_MANAGEMENT_DOMAIN,
     IMAGE_CONVERTER_DOMAIN: process.env.IMAGE_CONVERTER_DOMAIN,
     OPEN_API_DOMAIN: process.env.OPEN_API_DOMAIN,
+    SLIP_CHECK_DOMAIN: process.env.SLIP_CHECK_DOMAIN,
     URL_LINKEDIN: process.env.URL_LINKEDIN,
     URL_GITHUB: process.env.URL_GITHUB,
   },

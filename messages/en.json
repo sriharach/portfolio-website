@@ -87,6 +87,10 @@
             "converter": {
                 "title": "Image converter",
                 "feature": "Image conversion web tool"
+            },
+            "slipCheck": {
+                "title": "Slip QR Code Checker",
+                "feature": "Bank transfer slip verification"
             }
         }
     },

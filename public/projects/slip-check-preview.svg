@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="700" viewBox="0 0 1100 700" fill="none">
+  <rect width="1100" height="700" fill="#F0F3F9"/>
+  <text x="550" y="132" fill="#172033" font-family="Arial, sans-serif" font-size="38" font-weight="700" text-anchor="middle">Slip QR Code Checker</text>
+  <text x="550" y="178" fill="#677386" font-family="Arial, sans-serif" font-size="20" text-anchor="middle">Verify bank transfer and PromptPay slips</text>
+  <rect x="170" y="234" width="760" height="360" rx="24" fill="#FFFFFF" stroke="#CFD8E5" stroke-width="3" stroke-dasharray="10 9"/>
+  <circle cx="550" cy="340" r="48" fill="#EFF7FF"/>
+  <path d="M550 365V315M531 334L550 315L569 334M524 354V366H576V354" stroke="#2563EB" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="550" y="438" fill="#172033" font-family="Arial, sans-serif" font-size="27" font-weight="700" text-anchor="middle">Upload slip image</text>
+  <text x="550" y="476" fill="#677386" font-family="Arial, sans-serif" font-size="18" text-anchor="middle">Check a bank transfer slip with a Mini QR Code</text>
+  <text x="550" y="506" fill="#677386" font-family="Arial, sans-serif" font-size="16" text-anchor="middle">JPG, PNG, WEBP, HEIC, HEIF · up to 5 MB</text>
+</svg>
