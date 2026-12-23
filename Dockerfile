@@ -1,4 +1,4 @@
-FROM node:22-bookworm-slim AS builder
+FROM node:22.23.4-alpine AS builder
 
 WORKDIR /app
 
@@ -9,29 +9,27 @@ RUN yarn install --frozen-lockfile
 
 COPY . .
 
-ARG SERVICE_ID
-ARG TEMPLATE_ID
-ARG PUBLIC_KEY
-ARG WISDOM_DOMAIN
-ARG WISDOM_MANAGEMENT_DOMAIN
-ARG IMAGE_CONVERTER_DOMAIN
-ARG OPEN_API_DOMAIN
-ARG SLIP_CHECK_DOMAIN
-ARG URL_LINKEDIN
-ARG URL_GITHUB
+ARG ENDPOINT
 
-ENV SERVICE_ID=${SERVICE_ID} \
-    TEMPLATE_ID=${TEMPLATE_ID} \
-    PUBLIC_KEY=${PUBLIC_KEY} \
-    WISDOM_DOMAIN=${WISDOM_DOMAIN} \
-    WISDOM_MANAGEMENT_DOMAIN=${WISDOM_MANAGEMENT_DOMAIN} \
-    IMAGE_CONVERTER_DOMAIN=${IMAGE_CONVERTER_DOMAIN} \
-    OPEN_API_DOMAIN=${OPEN_API_DOMAIN} \
-    SLIP_CHECK_DOMAIN=${SLIP_CHECK_DOMAIN} \
-    URL_LINKEDIN=${URL_LINKEDIN} \
-    URL_GITHUB=${URL_GITHUB}
+ENV SERVICE_ID=service_e1947pe \
+    TEMPLATE_ID=template_jzxfh5c \
+    PUBLIC_KEY=6EqWYGDdFv09n5yew \
+    WISDOM_DOMAIN=https://www.sriharach-lab.app/construction \
+    WISDOM_MANAGEMENT_DOMAIN=https://www.sriharach-lab.app/construction-backoffice \
+    IMAGE_CONVERTER_DOMAIN=https://image-converter-wheat.vercel.app \
+    OPEN_API_DOMAIN=https://open-api-management.allkons.com \
+    SLIP_CHECK_DOMAIN=https://www.sriharach-lab.app/slip-check \
+    URL_LINKEDIN=https://www.linkedin.com/in/sriharach-promruksa-71a9b628a \
+    URL_GITHUB=https://github.com/sriharach \
+    ENDPOINT=${ENDPOINT}
 
 RUN yarn build
 
-FROM scratch AS export
-COPY --from=builder /app/out/ /out/
+FROM node:22.23.4-alpine
+WORKDIR /app
+
+COPY --from=builder --chown=root:root /app/public/ ./public
+COPY --from=builder --chown=root:root /app/.next/standalone ./
+COPY --from=builder --chown=root:root /app/.next/static ./.next/static
+
+CMD ["node", "server.js"]
